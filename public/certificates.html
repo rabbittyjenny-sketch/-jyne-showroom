@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JYNE — selected course certificates and learning milestones.">
+    <title>CERTIFICATES — JYNE : iDEAS365</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #111110;
+            --ink-soft: #1b1a18;
+            --paper: #f4f0e8;
+            --paper-deep: #e9e2d7;
+            --orange: #c64a12;
+            --orange-light: #ef7135;
+            --muted: #aaa49b;
+            --line: rgba(255,255,255,.13);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--paper);
+            background:
+                radial-gradient(ellipse at 85% 8%, rgba(198,74,18,.18), transparent 32rem),
+                radial-gradient(ellipse at 4% 48%, rgba(255,255,255,.045), transparent 28rem),
+                var(--ink);
+            font-family: 'Noto Sans Thai', sans-serif;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: .18;
+            background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+        }
+        a { color: inherit; }
+        .site-header {
+            width: min(1240px, calc(100% - 64px));
+            margin: 0 auto;
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand {
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: .04em;
+        }
+        .brand-mark { color: var(--orange-light); }
+        .brand-sub {
+            display: block;
+            margin-top: -3px;
+            color: #77716a;
+            font-family: 'Noto Sans Thai', sans-serif;
+            font-size: .54rem;
+            font-weight: 600;
+            letter-spacing: .27em;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: #d6d0c7;
+            font-size: .76rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            transition: color .25s ease, transform .25s ease;
+        }
+        .back-link::before { content: '←'; color: var(--orange-light); font-size: 1.2rem; }
+        .back-link:hover { color: #fff; transform: translateX(-3px); }
+        .hero {
+            width: min(1240px, calc(100% - 64px));
+            min-height: 390px;
+            margin: 0 auto;
+            padding: 74px 0 62px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+        }
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 22px;
+            color: var(--orange-light);
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--orange-light); }
+        h1 {
+            margin: 0;
+            max-width: 850px;
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(4.1rem, 9.5vw, 8.6rem);
+            font-weight: 400;
+            line-height: .82;
+            letter-spacing: -.025em;
+            text-transform: uppercase;
+        }
+        h1 span { color: var(--orange-light); }
+        .hero-note {
+            max-width: 580px;
+            margin: 26px 0 0;
+            color: #aaa49b;
+            font-size: .94rem;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+        .hero-index {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            border: 1px solid rgba(239,113,53,.45);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(198,74,18,.16), transparent 68%);
+            box-shadow: 0 0 70px rgba(198,74,18,.08), inset 0 0 45px rgba(198,74,18,.05);
+        }
+        .hero-index::before, .hero-index::after {
+            content: '';
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+        }
+        .hero-index::before { inset: 13px; }
+        .hero-index::after { inset: -9px; border-style: dashed; animation: orbit 36s linear infinite; }
+        .hero-index strong {
+            font-family: 'Anton', sans-serif;
+            font-size: 5.3rem;
+            font-weight: 400;
+            line-height: .9;
+        }
+        .hero-index small {
+            position: absolute;
+            bottom: 48px;
+            color: #aaa49b;
+            font-size: .57rem;
+            letter-spacing: .25em;
+        }
+        @keyframes orbit { to { transform: rotate(360deg); } }
+        .section-bar {
+            width: min(1240px, calc(100% - 64px));
+            margin: 0 auto 24px;
+            padding: 17px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            color: #aaa49b;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .section-bar b { color: var(--paper); font-weight: 600; }
+        .certificate-list {
+            width: min(1240px, calc(100% - 64px));
+            margin: 0 auto;
+            padding: 0 0 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+        .certificate-card {
+            min-height: 350px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(240px, .7fr);
+            align-items: stretch;
+            overflow: hidden;
+            color: #292622;
+            background: var(--paper);
+            border: 1px solid rgba(255,255,255,.38);
+            box-shadow: 0 18px 50px rgba(0,0,0,.24);
+            opacity: 0;
+            transform: translateY(36px) scale(.985);
+            transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+        }
+        .certificate-card:nth-child(even) { grid-template-columns: minmax(240px, .7fr) minmax(0, 1.45fr); }
+        .certificate-card:nth-child(even) .certificate-art { order: 2; }
+        .certificate-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+        .certificate-card.is-visible:hover { transform: translateY(-5px); box-shadow: 0 28px 64px rgba(0,0,0,.35); }
+        .certificate-art {
+            min-width: 0;
+            padding: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #171615;
+            isolation: isolate;
+        }
+        .certificate-art::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: .7;
+            background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.09) 49%, transparent 62%);
+            transform: translateX(-110%);
+            transition: transform .9s ease;
+        }
+        .certificate-card:hover .certificate-art::after { transform: translateX(110%); }
+        .artwork-trigger {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+        .artwork-trigger img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+        }
+        .certificate-card:hover .artwork-trigger img { transform: scale(1.018); filter: saturate(1.04); }
+        .card-copy {
+            padding: clamp(28px, 4vw, 54px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .card-copy::before {
+            content: '';
+            width: 36px;
+            height: 3px;
+            margin-bottom: 25px;
+            background: var(--orange);
+        }
+        .card-index {
+            margin: 0 0 11px;
+            color: var(--orange);
+            font-family: 'Anton', sans-serif;
+            font-size: .92rem;
+            letter-spacing: .12em;
+        }
+        .card-copy h2 {
+            margin: 0;
+            color: #1b1a18;
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(1.8rem, 3.1vw, 3.15rem);
+            font-weight: 400;
+            line-height: .98;
+            text-transform: uppercase;
+        }
+        .card-copy p {
+            margin: 14px 0 0;
+            color: #645e56;
+            font-size: .88rem;
+            line-height: 1.75;
+        }
+        .card-meta {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-top: 26px;
+            padding-top: 12px;
+            border-top: 1px solid #d8d0c4;
+            color: #8c8378;
+            font-size: .63rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .view-hint {
+            margin-top: 22px;
+            color: #a69b8e;
+            font-size: .65rem;
+            letter-spacing: .08em;
+        }
+        .site-footer {
+            padding: 34px 24px 28px;
+            text-align: center;
+            background: #090909;
+            border-top: 1px solid var(--line);
+        }
+        .footer-brand { margin: 0; font-family: 'Anton', sans-serif; font-size: 1.5rem; letter-spacing: .04em; }
+        .footer-brand span { color: var(--orange-light); }
+        .footer-tagline { margin: 5px 0 0; color: #6f6a63; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; }
+        .footer-copy { margin: 23px 0 0; color: #55514b; font-size: .62rem; }
+        .lightbox {
+            width: min(94vw, 1500px);
+            max-width: none;
+            max-height: 92vh;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,.18);
+            background: #111;
+            box-shadow: 0 30px 100px rgba(0,0,0,.65);
+        }
+        .lightbox::backdrop { background: rgba(0,0,0,.88); backdrop-filter: blur(8px); }
+        .lightbox img { display: block; max-width: 100%; max-height: calc(92vh - 72px); margin: 0 auto; object-fit: contain; }
+        .lightbox-close {
+            display: block;
+            margin: 0 0 10px auto;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,.25);
+            color: #eee;
+            background: transparent;
+            font: 600 .7rem 'Noto Sans Thai', sans-serif;
+            letter-spacing: .08em;
+            cursor: pointer;
+        }
+        @media (max-width: 760px) {
+            .site-header, .hero, .section-bar, .certificate-list { width: min(100% - 36px, 620px); }
+            .site-header { min-height: 70px; }
+            .hero { min-height: 0; padding: 68px 0 48px; grid-template-columns: 1fr; gap: 34px; }
+            .hero-index { width: 132px; height: 132px; margin: 0 0 0 auto; }
+            .hero-index strong { font-size: 3.6rem; }
+            .hero-index small { bottom: 27px; font-size: .48rem; }
+            .hero-index::before { inset: 8px; }
+            .section-bar { align-items: flex-start; gap: 12px; flex-direction: column; }
+            .certificate-card, .certificate-card:nth-child(even) { grid-template-columns: 1fr; }
+            .certificate-card:nth-child(even) .certificate-art { order: 0; }
+            .certificate-art { padding: 10px; }
+            .card-copy { padding: 27px 25px 31px; }
+            .card-copy::before { margin-bottom: 17px; }
+            .card-copy h2 { font-size: 2.35rem; }
+            .certificate-list { gap: 18px; padding-bottom: 60px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .certificate-card { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="about_profile.html" aria-label="Back to JYNE profile">JYNE <span class="brand-mark">:</span> iDEAS365<span class="brand-sub">SMART LAZY STYLE</span></a>
+        <a class="back-link" href="about_profile.html">BACK TO PROFILE</a>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">JYNE / PERSONAL ARCHIVE</p>
+                <h1 id="page-title">PROOF OF<br><span>LEARNING.</span></h1>
+                <p class="hero-note">A collection of learning milestones, hands-on practice and completed courses — each one part of the experience behind the work.</p>
+            </div>
+            <div class="hero-index" aria-label="Three certificates">
+                <strong>03</strong>
+                <small>RECORDS</small>
+            </div>
+        </section>
+
+        <div class="section-bar">
+            <span><b>SELECTED CERTIFICATES</b> / 01—03</span>
+            <span>SCROLL TO EXPLORE · SELECT AN IMAGE TO ENLARGE</span>
+        </div>
+
+        <section class="certificate-list" aria-label="Certificate gallery">
+            <article class="certificate-card">
+                <div class="certificate-art">
+                    <button class="artwork-trigger" type="button" data-full="public/MSC.png" data-alt="MSC Thai Culinary School Thai Cookery Course certificate and course photographs" aria-label="Enlarge Thai Cookery certificate">
+                        <img src="public/MSC.png" alt="MSC Thai Culinary School — Thai Cookery Course certificate and learning photographs" loading="eager">
+                    </button>
+                </div>
+                <div class="card-copy">
+                    <p class="card-index">01 / CULINARY</p>
+                    <h2>Thai<br>Cookery</h2>
+                    <p>MSC Thai Culinary School</p>
+                    <span class="card-meta">12-hour course · September 2023</span>
+                    <span class="view-hint">SELECT THE IMAGE TO VIEW FULL SIZE ↗</span>
+                </div>
+            </article>
+
+            <article class="certificate-card">
+                <div class="certificate-art">
+                    <button class="artwork-trigger" type="button" data-full="public/eyelash.png" data-alt="B.K.G Beauty Korea eyelash training certificates and course photographs" aria-label="Enlarge Eyelash Training certificates">
+                        <img src="public/eyelash.png" alt="B.K.G Beauty Korea — eyelash training certificates and learning photographs" loading="lazy">
+                    </button>
+                </div>
+                <div class="card-copy">
+                    <p class="card-index">02 / BEAUTY</p>
+                    <h2>Eyelash<br>Training</h2>
+                    <p>B.K.G Professional Artist Center Academy</p>
+                    <span class="card-meta">Course completion · 11 July 2020</span>
+                    <span class="view-hint">SELECT THE IMAGE TO VIEW FULL SIZE ↗</span>
+                </div>
+            </article>
+
+            <article class="certificate-card">
+                <div class="certificate-art">
+                    <button class="artwork-trigger" type="button" data-full="public/korea.png" data-alt="K-COPA course completion certificate" aria-label="Enlarge K-COPA certificate">
+                        <img src="public/korea.png" alt="K-COPA course completion certificate" loading="lazy">
+                    </button>
+                </div>
+                <div class="card-copy">
+                    <p class="card-index">03 / KOREA</p>
+                    <h2>K-COPA<br>Course</h2>
+                    <p>Copyright learning and awareness</p>
+                    <span class="card-meta">Certificate of completion · 05 December 2025</span>
+                    <span class="view-hint">SELECT THE IMAGE TO VIEW FULL SIZE ↗</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-brand">JYNE <span>:</span> iDEAS365</p>
+        <p class="footer-tagline">Smart Lazy Style</p>
+        <p class="footer-copy">© 2026 · JYNE / iDEAS365</p>
+    </footer>
+
+    <dialog class="lightbox" id="certificate-lightbox" aria-label="Certificate image viewer">
+        <button class="lightbox-close" type="button" id="lightbox-close">CLOSE ✕</button>
+        <img id="lightbox-image" src="" alt="">
+    </dialog>
+
+    <script>
+        // Reveal cards as they enter the viewport; respect reduced-motion preferences.
+        (function () {
+            const cards = document.querySelectorAll('.certificate-card');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion || !('IntersectionObserver' in window)) {
+                cards.forEach(card => card.classList.add('is-visible'));
+            } else {
+                const observer = new IntersectionObserver((entries, currentObserver) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            currentObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                cards.forEach((card, index) => {
+                    card.style.transitionDelay = (index * 90) + 'ms';
+                    observer.observe(card);
+                });
+            }
+
+            const dialog = document.getElementById('certificate-lightbox');
+            const modalImage = document.getElementById('lightbox-image');
+            const closeButton = document.getElementById('lightbox-close');
+            document.querySelectorAll('.artwork-trigger').forEach(button => {
+                button.addEventListener('click', () => {
+                    modalImage.src = button.dataset.full;
+                    modalImage.alt = button.dataset.alt || 'Certificate';
+                    if (typeof dialog.showModal === 'function') dialog.showModal();
+                    else window.open(button.dataset.full, '_blank', 'noopener');
+                });
+            });
+            closeButton.addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) dialog.close();
+            });
+            dialog.addEventListener('close', () => { modalImage.removeAttribute('src'); });
+        })();
+    </script>
+</body>
+</html>
