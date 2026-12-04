@@ -147,12 +147,13 @@
         .footer-tagline { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 0 0 32px; }
         .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; margin: 0; }
     </style>
+    <link rel="stylesheet" href="i365-nav.css">
 </head>
 <body>
 
     <!-- ── NAV ── -->
     <div class="nav-header">
-        <a href="index.html">
+        <a href="index.html" aria-label="กลับสู่หน้าหลัก iDEAS365" title="หน้าหลัก iDEAS365">
             <img src="https://ik.imagekit.io/ideas365logo/ideas365-logo.png?updatedAt=1771192801056" alt="iDEAS365" class="logo-img">
         </a>
     </div>
@@ -297,7 +298,7 @@
     </footer>
 
     <!-- ✅ BACK button fixed bottom-right — same height as MAP button (52px) -->
-    <a href="index.html" class="back-btn-fixed" onclick="return goBack(this.href)">
+    <a href="index.html" class="back-btn-fixed" onclick="return goBack(this.href)" aria-label="ย้อนกลับไปหน้าก่อนหน้า" title="ย้อนกลับ">
         <img src="https://ik.imagekit.io/ideas365logo/BACK%20(1)%20(1).png?updatedAt=1773177420277" alt="BACK">
     </a>
 
@@ -397,8 +398,14 @@
 <script>
     /* added: BACK = previous page (or the main map when opened directly) */
     function goBack(fallback) {
-        try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (e) {}
-        location.href = fallback; return false;
+        try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                history.back();
+                return false;
+            }
+        } catch (e) { /* use the page's parent-menu fallback */ }
+        location.href = fallback || 'index.html';
+        return false;
     }
 </script>
 </body>

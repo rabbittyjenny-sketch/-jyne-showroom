@@ -160,13 +160,21 @@
         .pin-float { transition: all 0.4s ease-out; }
         .pin:hover .pin-float, .pin:focus-visible .pin-float { scale: 1.05; margin-top: -8px;
             filter: brightness(1.1) drop-shadow(0 20px 25px rgba(255, 255, 255, 0.35)); }
-        /* pin name: small square black label, name only, pops up with the main map tooltip's bounce */
-        .pin-pop { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%) scale(0.3); transform-origin: bottom center;
-            background: rgba(0,0,0,0.85); color: #fff; padding: 6px 10px; border-radius: 0; white-space: nowrap;
-            font-family: 'Anton', 'Noto Sans Thai', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.5px; line-height: 1.3;
+        /* English menu names stay visible; Thai description appears on hover/focus. */
+        .pin-pop { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%) scale(.3); transform-origin: bottom center;
+            background: rgba(255,255,255,.98); color: #1A1A1A; border: 1px solid rgba(26,26,26,.78);
+            padding: 8px 12px; border-radius: 5px; white-space: nowrap;
+            font-family: 'Noto Sans Thai', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0;
+            line-height: 1.45; text-align: center; box-shadow: 0 5px 16px rgba(0,0,0,.2);
             opacity: 0; visibility: hidden; pointer-events: none; z-index: 10;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+            transition: all .4s cubic-bezier(.68,-.55,.265,1.55); }
         .pin:hover .pin-pop, .pin:focus-visible .pin-pop { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-10px) scale(1); }
+        .pin-label { position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+            display: block; width: max-content; max-width: min(250px, 45vw); padding: 5px 8px 4px;
+            background: rgba(255,255,255,.96); color: #1A1A1A; border: 1px solid rgba(26,26,26,.82);
+            box-shadow: 0 3px 10px rgba(0,0,0,.2); text-align: center; white-space: nowrap;
+            font-family: 'Anton', 'Noto Sans Thai', sans-serif; font-size: clamp(10px, 1.05vw, 13px);
+            font-weight: 400; letter-spacing: .045em; line-height: 1.2; pointer-events: none; z-index: 9; }
         .sub-list { display: none; }
 
         /* arrival: cotton clouds over the map part left and right, the map comes into focus, then the pins pop in.
@@ -213,10 +221,23 @@
                 font-family: 'Noto Sans Thai', sans-serif; font-size: 1rem; font-weight: 600; }
         }
     </style>
+
+    <style id="i365-submenu-label-clarity">
+        .pin-label { text-shadow: none; }
+        .sub-list a { min-height: 58px; gap: 2px; padding: 12px 16px; border-left: 4px solid rgba(255,255,255,.82); }
+        .sub-list-en { display: block; font-family: 'Anton', 'Noto Sans Thai', sans-serif; font-size: 1rem; line-height: 1.2; letter-spacing: .04em; }
+        .sub-list-th { display: block; font-size: .88rem; line-height: 1.4; color: rgba(255,255,255,.76); font-weight: 400; }
+        @media (max-width: 768px) {
+            /* On narrow screens, use the clear bilingual list below the animated map pins to prevent label collisions. */
+            .pin-label { display: none; }
+        }
+    </style>
+
+    <link rel="stylesheet" href="i365-nav.css">
 </head>
 <body>
     <header class="nav-header">
-        <a href="index.html"><img src="https://ik.imagekit.io/ideas365logo/ideas365-logo.png?updatedAt=1771192801056" alt="iDEAS365" class="logo-img"></a>
+        <a href="index.html" aria-label="กลับสู่หน้าหลัก iDEAS365" title="หน้าหลัก iDEAS365"><img src="https://ik.imagekit.io/ideas365logo/ideas365-logo.png?updatedAt=1771192801056" alt="iDEAS365" class="logo-img"></a>
     </header>
     <main class="main-content">
         <h1 class="page-title hover">AI&amp;TECH<br>CREATION BRIDGE</h1>
@@ -239,17 +260,17 @@
             <div class="sub-stage" style="--ar:1920 / 1280">
                 <img class="sub-map" src="https://ik.imagekit.io/ideas365logo/iDEAS365%20MAP%20pic/sub-ai.webp" alt="AI&TECH CREATION BRIDGE">
                 <a href="learning_tools.html" class="pin" style="left:43%;top:36%" aria-label="รวมเครื่องมือ / ระบบ AI">
-                    <span class="pin-pop">รวมเครื่องมือ / ระบบ AI</span>
+                    <span class="pin-pop">รวมเครื่องมือและระบบ AI</span>
                     <span class="pin-float"><img class="pin-img" src="islands/ai1.jpg" alt=""><span class="pin-stem"></span><span class="pin-dot"></span></span>
-                </a>
+                <span class="pin-label" aria-hidden="true">AI TOOLS</span></a>
                 <a href="learning_docs.html" class="pin" style="left:13.5%;top:59%" aria-label="เอกสาร · ความรู้">
-                    <span class="pin-pop">เอกสาร · ความรู้</span>
+                    <span class="pin-pop">เอกสารและคลังความรู้</span>
                     <span class="pin-float"><img class="pin-img" src="islands/ai2.jpg" alt=""><span class="pin-stem"></span><span class="pin-dot"></span></span>
-                </a>
+                <span class="pin-label" aria-hidden="true">KNOWLEDGE LIBRARY</span></a>
                 <a href="learning_design.html" class="pin" style="left:75%;top:37%" aria-label="งานออกแบบ">
                     <span class="pin-pop">งานออกแบบ</span>
                     <span class="pin-float"><img class="pin-img" src="islands/ai3.jpg" alt=""><span class="pin-stem"></span><span class="pin-dot"></span></span>
-                </a>
+                <span class="pin-label" aria-hidden="true">DESIGN WORKS</span></a>
                 <div class="sub-intro" aria-hidden="true">
                     <div class="sub-haze"></div>
                     <div class="cloud-pack left"><svg class="cloud" viewBox="0 0 240 150" style="left:-18%;top:-14%;width:112%" aria-hidden="true"><use href="#i365-cloud"/></svg><svg class="cloud" viewBox="0 0 240 150" style="left:4%;top:24%;width:118%" aria-hidden="true"><use href="#i365-cloud"/></svg><svg class="cloud" viewBox="0 0 240 150" style="left:-22%;top:56%;width:120%" aria-hidden="true"><use href="#i365-cloud"/></svg></div>
@@ -258,9 +279,9 @@
                 </div>
             </div>
             <nav class="sub-list" aria-label="AI&TECH CREATION BRIDGE">
-                <a href="learning_tools.html">รวมเครื่องมือ / ระบบ AI</a>
-                <a href="learning_docs.html">เอกสาร · ความรู้</a>
-                <a href="learning_design.html">งานออกแบบ</a>
+                <a href="learning_tools.html"><span class="sub-list-en">AI TOOLS</span><span class="sub-list-th">รวมเครื่องมือและระบบ AI</span></a>
+                <a href="learning_docs.html"><span class="sub-list-en">KNOWLEDGE LIBRARY</span><span class="sub-list-th">เอกสารและคลังความรู้</span></a>
+                <a href="learning_design.html"><span class="sub-list-en">DESIGN WORKS</span><span class="sub-list-th">งานออกแบบ</span></a>
             </nav>
         </div>
 </main>
@@ -280,15 +301,21 @@
         <p class="footer-tagline">Smart Lazy Style</p>
         <p class="footer-copy">© 2026 All right reserved &nbsp;|&nbsp; Created by iDEAS365 x Generative AI</p>
     </footer>
-    <a href="index.html" class="back-btn-fixed" onclick="return goBack(this.href)">
+    <a href="index.html" class="back-btn-fixed" onclick="return goBack(this.href)" aria-label="ย้อนกลับไปหน้าก่อนหน้า" title="ย้อนกลับ">
         <img src="https://ik.imagekit.io/ideas365logo/BACK%20(1)%20(1).png?updatedAt=1773177420277" alt="BACK">
     </a>
 
 <script>
     /* added: BACK = previous page (or this island's map when opened directly) */
     function goBack(fallback) {
-        try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (e) {}
-        location.href = fallback; return false;
+        try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                history.back();
+                return false;
+            }
+        } catch (e) { /* use the page's parent-menu fallback */ }
+        location.href = fallback || 'index.html';
+        return false;
     }
 </script>
 

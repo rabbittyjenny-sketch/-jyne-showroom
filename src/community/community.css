@@ -86,7 +86,7 @@
 .cm-footer .footer-tagline { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 0 0 32px; }
 .cm-footer .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; margin: 0; }
 .cm-back { position: fixed; bottom: 28px; right: 30px; z-index: 200; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); transition: transform 0.2s; }
-.cm-back img { height: 68px; width: auto; display: block; }
+.cm-back img { height: 80px; width: auto; max-width: 96px; display: block; }
 .cm-back:hover { transform: scale(1.06); }
 @media (max-width: 640px) {
   .cm-main { padding: 90px 16px 48px; }
@@ -94,5 +94,5 @@
   .cm-header { padding: 14px 16px; }
   .cm-grid { grid-template-columns: 1fr; }
   .cm-group-title { font-size: 1.6rem; }
-  .cm-back img { height: 56px; } .cm-back { bottom: 20px; right: 16px; }
+  .cm-back img { height: 70px; max-width: 84px; } .cm-back { bottom: 16px; right: 14px; }
 }

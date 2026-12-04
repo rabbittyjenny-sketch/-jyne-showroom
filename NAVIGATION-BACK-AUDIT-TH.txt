@@ -1,0 +1,65 @@
+iDEAS365 – ตรวจเส้นทางปุ่ม Back ของเมนูย่อย
+===========================================
+
+ผลตรวจโค้ดในชุดไฟล์ก่อนแก้ไข
+-----------------------------
+
+1) PIC&CLIP WAREHOUSE
+   index.html -> island_works.html -> works_photos.html
+                                  -> works_clips.html
+   Back จาก PHOTO WORKS / VIDEO CLIPS กลับ island_works.html
+   ผล: ถูกต้องเมื่อเข้าจากหน้าเลือก PIC / CLIP และ fallback ก็ชี้กลับ island_works.html
+
+2) AI&TECH CREATION BRIDGE
+   index.html -> island_learning.html -> learning_tools.html
+                                    -> learning_docs.html
+                                    -> learning_design.html
+   Back จากทั้งสามหน้าย่อยกลับ island_learning.html
+   ผล: ถูกต้อง
+
+3) ABOUT ISLAND
+   index.html -> island_about.html -> about_profile.html
+                                  -> about_experience.html
+                                  -> about_live.html
+   Back จากทั้งสามหน้ากลับ island_about.html
+   ผล: ถูกต้อง
+
+4) PROFILE -> CERTIFICATES
+   about_profile.html -> certificates.html
+   Back จากหน้าใบประกาศกลับ about_profile.html
+   ผล: ถูกต้อง
+
+5) SERVICE -> CONTACT
+   service.html -> contact_port.html (ผ่านปุ่ม CTA)
+   Back จาก Contact ใช้ประวัติการเข้าชมเพื่อกลับ Service; หากเปิด Contact โดยตรง fallback กลับ index.html
+   ผล: ถูกต้องตามลำดับการเข้าชม
+
+6) LIVE STREAMING PROFILE -> PHOTO / VIDEO
+   about_live.html -> works_photos.html / works_clips.html
+   เมื่อเข้าจากปุ่มใน Live Profile, Back ใช้ browser history กลับ about_live.html
+   เมื่อเข้าจาก PIC&CLIP submenu, Back กลับ island_works.html
+   ผล: คงบริบทผู้ใช้ตามหน้าที่กดเข้ามา
+
+7) COMMUNITY HARBOR (พบปัญหาและแก้ไขใน V3)
+   index.html -> /community -> /community/:slug
+   โค้ดเดิมใช้ document.referrer + history.back() ซึ่งใน React Router ค่า document.referrer
+   ยังคงเป็นเอกสารที่ใช้เปิด SPA ไม่เปลี่ยนตามการเปลี่ยน route ภายใน จึงอาจกดย้อนจากบทความ
+   แล้วข้ามหน้ารายการบทความกลับไปหน้าเดิมก่อนเข้า Community
+
+   แก้ใน src/community/Chrome.tsx:
+   - เมื่ออยู่ใน route ภายใน Community และ history index มากกว่า 0 ให้ย้อนหนึ่ง route
+   - เมื่อเปิดบทความโดยตรง ให้กลับ /community
+   - เมื่ออยู่หน้ารายการ Community และไม่มี route ก่อนหน้าใน SPA ให้กลับ /index.html
+
+ผลการตรวจ
+----------
+- ตรวจลิงก์เมนูแม่และเมนูย่อยจากไฟล์ HTML ทั้งชุดใน ZIP V2
+- ตรวจ href ของปุ่ม Back และ fallback ของหน้าแต่ละหน้า
+- ไม่พบการชี้ fallback ของ PIC&CLIP, AI&TECH, ABOUT ISLAND หรือ Certificates ผิดหน้า
+- แก้ปัญหา navigation state ที่ Community ซึ่งเป็น React Router เท่านั้น
+- ไม่เปลี่ยนพิกัดเกาะ, animation, layout, โลโก้ Home หรือขนาดปุ่ม Back ที่กำหนดไว้ก่อนหน้า
+
+ข้อจำกัดการตรวจสอบ
+-------------------
+เป็นการตรวจ source code และโครงสร้างลิงก์ ไม่ใช่การทดสอบ click-through บนเว็บไซต์ production
+หลังอัปโหลดควรทดสอบคลิกจริงตามเส้นทางในรายการข้างต้นบน browser และมือถืออีกครั้ง

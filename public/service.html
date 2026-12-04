@@ -508,12 +508,13 @@
         .svc-btn:hover { background: var(--accent); }
         @media (max-width: 768px) { .svc-grid { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="i365-nav.css">
 </head>
 
 <body>
     <div id="cursor-glow"></div>
     <header class="nav-header">
-        <a href="index.html"><img
+        <a href="index.html" aria-label="กลับสู่หน้าหลัก iDEAS365" title="หน้าหลัก iDEAS365"><img
                 src="https://ik.imagekit.io/ideas365logo/LOGO_iDEAS365Black.png?updatedAt=1772818424343" alt="iDEAS365"
                 class="logo-img"></a>
     </header>
@@ -642,7 +643,7 @@
         <p class="footer-copy">© 2025 iDEAS365 · All rights reserved</p>
     </footer>
 
-    <a href="index.html" class="back-fixed" onclick="return goBack(this.href)">
+    <a href="index.html" class="back-fixed" onclick="return goBack(this.href)" aria-label="ย้อนกลับไปหน้าก่อนหน้า" title="ย้อนกลับ">
         <img src="https://ik.imagekit.io/ideas365logo/back_button.png" alt="Back to Map"
             onerror="this.style.display='none'">
     </a>
@@ -659,8 +660,14 @@
 <script>
     /* added: BACK = previous page (or this island's map when opened directly) */
     function goBack(fallback) {
-        try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (e) {}
-        location.href = fallback; return false;
+        try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                history.back();
+                return false;
+            }
+        } catch (e) { /* use the page's parent-menu fallback */ }
+        location.href = fallback || 'index.html';
+        return false;
     }
 </script>
 </body>

@@ -347,6 +347,7 @@
             .certificate-card { opacity: 1; transform: none; }
         }
     </style>
+    <link rel="stylesheet" href="i365-nav.css">
 </head>
 <body>
     <header class="site-header">
@@ -471,5 +472,22 @@
             dialog.addEventListener('close', () => { modalImage.removeAttribute('src'); });
         })();
     </script>
+
+    <a href="about_profile.html" class="back-fixed" aria-label="ย้อนกลับไปหน้า Profile" title="กลับไปหน้า Profile" onclick="return goBack(this.href)">
+        <img src="https://ik.imagekit.io/ideas365logo/BACK%20(1)%20(1).png?updatedAt=1773177420277" alt="Back">
+    </a>
+    <script>
+        function goBack(fallback) {
+            try {
+                if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                    history.back();
+                    return false;
+                }
+            } catch (e) { /* use the Profile fallback */ }
+            location.href = fallback || 'about_profile.html';
+            return false;
+        }
+    </script>
+
 </body>
 </html>

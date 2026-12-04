@@ -218,10 +218,11 @@
     </style>
     <script src="i365-content.js" data-page="about_experience" data-card="content"></script>
     <script src="i365-ui.js" defer></script>
+    <link rel="stylesheet" href="i365-nav.css">
 </head>
 <body>
     <header class="nav-header">
-        <a href="index.html"><img src="https://ik.imagekit.io/ideas365logo/ideas365-logo.png?updatedAt=1771192801056" alt="iDEAS365" class="logo-img"></a>
+        <a href="index.html" aria-label="กลับสู่หน้าหลัก iDEAS365" title="หน้าหลัก iDEAS365"><img src="https://ik.imagekit.io/ideas365logo/ideas365-logo.png?updatedAt=1771192801056" alt="iDEAS365" class="logo-img"></a>
     </header>
     <main class="main-content">
         <h1 class="page-title hover-white">WORK<br>HISTORY</h1>
@@ -537,15 +538,21 @@
         <p class="footer-copy">© 2026 All right reserved &nbsp;|&nbsp; Created by iDEAS365 x Generative AI</p>
     </footer>
 
-<a href="island_about.html" class="back-fixed" onclick="return goBack(this.href)">
+<a href="island_about.html" class="back-fixed" onclick="return goBack(this.href)" aria-label="ย้อนกลับไปหน้าก่อนหน้า" title="ย้อนกลับ">
     <img src="https://ik.imagekit.io/ideas365logo/BACK%20(1)%20(1).png?updatedAt=1773177420277" alt="Back">
 </a>
 
 <script>
     /* added: BACK = previous page (or this island's map when opened directly) */
     function goBack(fallback) {
-        try { if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; } } catch (e) {}
-        location.href = fallback; return false;
+        try {
+            if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                history.back();
+                return false;
+            }
+        } catch (e) { /* use the page's parent-menu fallback */ }
+        location.href = fallback || 'index.html';
+        return false;
     }
 </script>
 </body>

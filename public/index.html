@@ -269,7 +269,7 @@
                 width: 55% !important;
             }
 
-            /* zigzag: About(ซ้าย) → Works(ขวา) → Academe(ซ้าย) → Learning(ขวา) → Blog(กลาง-ซ้าย) → Contact(ขวา) */
+            /* zigzag: About → Works → Academe → Learning → Blog → Service → CONTACT (final island at map bottom) */
             #island-profile {
                 top: 3% !important;
                 left: 3% !important;
@@ -305,19 +305,20 @@
                 bottom: auto !important;
             }
 
-            #island-contact {
-                top: 86% !important;
-                left: 10% !important;
-                right: auto !important;
-                bottom: auto !important;
-                filter: var(--island-shadow) !important;
-            }
-
             #island-marina {
                 top: 73% !important;
                 right: 3% !important;
                 left: auto !important;
                 bottom: auto !important;
+            }
+
+            /* CONTACT is deliberately the final island on mobile and is anchored to the map frame bottom. */
+            #island-contact {
+                top: auto !important;
+                bottom: 0 !important;
+                right: 3% !important;
+                left: auto !important;
+                filter: var(--island-shadow) !important;
             }
 
             /* 5. Badge */
@@ -328,39 +329,88 @@
             }
         }
     </style>
+
+    <style id="i365-home-label-clarity">
+        /* Clearer always-visible English island names. Island positions and float animation are untouched. */
+        .island-badge {
+            top: -34px !important;
+            padding: 5px 9px !important;
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            letter-spacing: .035em;
+            line-height: 1.2;
+            border: 1px solid rgba(26,26,26,.14);
+            border-radius: 7px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.18);
+            width: max-content;
+            max-width: min(92vw, 280px);
+            text-align: center;
+            white-space: normal;
+        }
+        .island::after {
+            top: 10px;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            white-space: normal;
+            width: max-content;
+            max-width: min(270px, 84vw);
+            text-align: center;
+            box-shadow: 0 5px 16px rgba(0,0,0,.22);
+        }
+        .island:hover::after { top: -82px; }
+        .home-logo-link { display: inline-flex; align-items: center; pointer-events: auto; }
+        .home-logo-link:focus-visible { outline: 3px solid #F5B800; outline-offset: 5px; }
+        @media (max-width: 768px) {
+            .island-badge {
+                top: -31px !important;
+                padding: 4px 8px !important;
+                font-size: 12px !important;
+                line-height: 1.18;
+                max-width: min(90vw, 260px);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .island, .island:hover { animation: none !important; transition: none !important; }
+        }
+    </style>
+
 </head>
 
 <body>
     <header class="nav-header">
-        <img src="https://ik.imagekit.io/ideas365logo/LOGO_iDEAS365Black.png?updatedAt=1772818424343" alt="iDEAS365"
-            class="logo-img">
+        <a href="index.html" class="home-logo-link" aria-label="กลับสู่หน้าหลัก iDEAS365" title="หน้าหลัก iDEAS365">
+            <img src="https://ik.imagekit.io/ideas365logo/LOGO_iDEAS365Black.png?updatedAt=1772818424343" alt="iDEAS365"
+                class="logo-img">
+        </a>
     </header>
 
     <div id="view-map">
         <div class="map-wrapper">
-            <a href="island_about.html" class="island" id="island-profile" data-tooltip="เกี่ยวกับ-JYNE">
+            <a href="island_about.html" class="island" id="island-profile" data-tooltip="ดูโปรไฟล์และประวัติของ JYNE">
                 <div class="island-badge">ABOUT ISLAND</div><img src="https://ik.imagekit.io/ideas365logo/profile.png">
             </a>
-            <a href="island_works.html" class="island" id="island-work" data-tooltip="รวมรูปและคลิปการทำงาน">
+            <a href="island_works.html" class="island" id="island-work" data-tooltip="ชมภาพถ่ายและวิดีโอผลงาน">
                 <div class="island-badge">PIC&amp;CLIP WAREHOUSE</div><img
                     src="https://ik.imagekit.io/ideas365logo/work.png">
             </a>
-            <a href="https://c365.ideas365.space/" class="island" id="island-system" data-tooltip="ความสำเร็จอยู่ในหลักสูตร">
+            <a href="https://c365.ideas365.space/" class="island" id="island-system" data-tooltip="เข้าสู่หลักสูตรและการเรียนรู้">
                 <div class="island-badge">ACADEMY BAY</div><img src="https://ik.imagekit.io/ideas365logo/system.png">
             </a>
-            <a href="island_learning.html" class="island" id="island-library" data-tooltip="รวมโปรเจคที่ออกแบบและสร้างร่วมกับ AI">
+            <a href="island_learning.html" class="island" id="island-library" data-tooltip="ดูเครื่องมือ AI และผลงานด้านเทคโนโลยี">
                 <div class="island-badge">AI&amp;TECH CREATION BRIDGE</div><img
                     src="https://ik.imagekit.io/ideas365logo/library.png">
             </a>
-            <a href="/community" class="island" id="island-blog" data-tooltip="ชุมชน บทความ ข่าวสาร">
+            <a href="/community" class="island" id="island-blog" data-tooltip="อ่านบทความ ข่าวสาร และเรื่องราว">
                 <div class="island-badge">COMMUNITY HARBOR</div><img src="https://ik.imagekit.io/ideas365logo/blog.png">
             </a>
-            <a href="contact_port.html" class="island" id="island-contact" data-tooltip="ติดต่อที่นี่">
-                <div class="island-badge">CONTACT PIER</div><img src="https://ik.imagekit.io/ideas365logo/contact.png">
-            </a>
-            <a href="service.html" class="island" id="island-marina" data-tooltip="มีบริการอะไรบ้าง">
+            <a href="service.html" class="island" id="island-marina" data-tooltip="ดูบริการและรูปแบบการทำงาน">
                 <div class="island-badge">A SERVICE MANIA</div><img
                     src="https://ik.imagekit.io/ideas365logo/Work_Experion.png">
+            </a>
+            <a href="contact_port.html" class="island" id="island-contact" data-tooltip="ติดต่อและส่งข้อความ">
+                <div class="island-badge">CONTACT PIER</div><img src="https://ik.imagekit.io/ideas365logo/contact.png">
             </a>
         </div>
     </div>
